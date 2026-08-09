@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Smart Patient Queue & Medicine Reminder</title>
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+</head>
+
+<body>
+
+<div class="background-shapes">
+    <div class="circle circle1"></div>
+    <div class="circle circle2"></div>
+    <div class="circle circle3"></div>
+</div>
+
+<header>
+
+    <div class="brand">
+        <div class="brand-icon">⚕️</div>
+
+        <div>
+            <h1>SmartCare</h1>
+            <span>Patient Queue & Medicine Reminder</span>
+        </div>
+    </div>
+
+    <div class="mode-switch">
+
+        <span>Queue</span>
+
+        <label class="switch">
+
+            <input
+                type="checkbox"
+                id="medicineMode"
+            >
+
+            <span class="slider"></span>
+
+        </label>
+
+        <span>Medicine</span>
+
+    </div>
+
+</header>
+
+
+<main>
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <div class="badge">
+                ❤️ Cuddalore Digital Healthcare
+            </div>
+
+            <h2>
+                Your Healthcare,
+                <span>Smarter & Simpler.</span>
+            </h2>
+
+            <p>
+                Book your hospital token, choose your doctor,
+                find hospital locations and never forget your
+                medicines.
+            </p>
+
+            <div class="hero-buttons">
+
+                <button
+                    class="primary-btn"
+                    onclick="scrollToSection('booking')"
+                >
+                    🎫 Book Token
+                </button>
+
+                <button
+                    class="glass-btn"
+                    onclick="scrollToSection('medicine')"
+                >
+                    💊 Medicine Reminder
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <div class="hero-images">
+
+            <div class="image-card hospital-image">
+
+                <img
+                    src="https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=900&q=80"
+                    alt="Hospital"
+                >
+
+                <div class="image-label">
+                    🏥 Cuddalore Hospitals
+                </div>
+
+            </div>
+
+
+            <div class="image-card tablet-image">
+
+                <img
+                    src="https://images.unsplash.com/photo-1559757175-0eb30cd8c063?auto=format&fit=crop&w=700&q=80"
+                    alt="Medicine tablet"
+                >
+
+                <div class="image-label">
+                    💊 Medicine Reminder
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- DASHBOARD -->
+
+    <section class="dashboard">
+
+        <div class="stat-card">
+
+            <div class="stat-icon red">🏥</div>
+
+            <div>
+                <strong id="hospitalCount">0</strong>
+                <span>Hospitals</span>
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-icon blue">👨‍⚕️</div>
+
+            <div>
+                <strong>24/7</strong>
+                <span>Healthcare Access</span>
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-icon green">🎫</div>
+
+            <div>
+                <strong>Easy</strong>
+                <span>Token Booking</span>
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-icon purple">💊</div>
+
+            <div>
+                <strong>Smart</strong>
+                <span>Reminders</span>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- TOKEN BOOKING -->
+
+    <section
+        id="booking"
+        class="glass-section"
+    >
+
+        <div class="section-heading">
+
+            <div>
+                <span class="section-tag">
+                    PATIENT QUEUE
+                </span>
+
+                <h3>Book Your Hospital Token</h3>
+
+                <p>
+                    Select your hospital, available doctor
+                    and visit date.
+                </p>
+            </div>
+
+            <div class="big-icon">🎫</div>
+
+        </div>
+
+
+        <form id="tokenForm">
+
+            <div class="form-grid">
+
+                <div class="input-group">
+
+                    <label>Patient Name</label>
+
+                    <input
+                        id="patientName"
+                        type="text"
+                        placeholder="Enter patient name"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="input-group">
+
+                    <label>Mobile Number</label>
+
+                    <input
+                        id="patientMobile"
+                        type="tel"
+                        maxlength="10"
+                        placeholder="10-digit mobile number"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="input-group">
+
+                    <label>Select Hospital</label>
+
+                    <select
+                        id="hospitalSelect"
+                        required
+                    >
+
+                        <option value="">
+                            Choose Hospital
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="input-group">
+
+                    <label>Select Available Doctor</label>
+
+                    <select
+                        id="doctorSelect"
+                        required
+                    >
+
+                        <option value="">
+                            First choose hospital
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="input-group">
+
+                    <label>Visit Date</label>
+
+                    <input
+                        id="visitDate"
+                        type="date"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+
+            <button
+                class="primary-btn full-btn"
+                type="submit"
+            >
+                🎫 Generate My Token
+            </button>
+
+        </form>
+
+
+        <div
+            id="tokenResult"
+            class="result-card hidden"
+        ></div>
+
+    </section>
+
+
+    <!-- HOSPITALS -->
+
+    <section class="glass-section">
+
+        <div class="section-heading">
+
+            <div>
+
+                <span class="section-tag">
+                    CUDDALORE
+                </span>
+
+                <h3>Find Your Hospital</h3>
+
+                <p>
+                    Choose a hospital and view its contact
+                    number and map location.
+                </p>
+
+            </div>
+
+            <div class="big-icon">🏥</div>
+
+        </div>
+
+
+        <div
+            id="hospitalCards"
+            class="hospital-grid"
+        ></div>
+
+    </section>
+
+
+    <!-- MEDICINE -->
+
+    <section
+        id="medicine"
+        class="glass-section medicine-section"
+    >
+
+        <div class="section-heading">
+
+            <div>
+
+                <span class="section-tag blue-tag">
+                    MEDICINE CARE
+                </span>
+
+                <h3>Smart Medicine Reminder</h3>
+
+                <p>
+                    Add your medicine and receive a browser
+                    notification at the selected time.
+                </p>
+
+            </div>
+
+            <div class="big-icon">💊</div>
+
+        </div>
+
+
+        <form id="medicineForm">
+
+            <div class="form-grid">
+
+                <div class="input-group">
+
+                    <label>Patient Name</label>
+
+                    <input
+                        id="medicinePatient"
+                        type="text"
+                        placeholder="Patient name"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="input-group">
+
+                    <label>Mobile Number</label>
+
+                    <input
+                        id="medicineMobile"
+                        type="tel"
+                        maxlength="10"
+                        placeholder="10-digit mobile"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="input-group">
+
+                    <label>Medicine Name</label>
+
+                    <input
+                        id="medicineName"
+                        type="text"
+                        placeholder="Example: Paracetamol"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="input-group">
+
+                    <label>Dosage</label>
+
+                    <input
+                        id="dosage"
+                        type="text"
+                        placeholder="Example: 1 tablet"
+                    >
+
+                </div>
+
+
+                <div class="input-group">
+
+                    <label>Reminder Time</label>
+
+                    <input
+                        id="reminderTime"
+                        type="time"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+
+            <button
+                class="blue-btn full-btn"
+                type="submit"
+            >
+                🔔 Set Medicine Reminder
+            </button>
+
+        </form>
+
+
+        <div
+            id="medicineList"
+            class="medicine-list"
+        ></div>
+
+    </section>
+
+
+    <!-- WHATSAPP -->
+
+    <section class="whatsapp-card">
+
+        <div class="whatsapp-icon">
+            💬
+        </div>
+
+        <div>
+
+            <h3>Need Help?</h3>
+
+            <p>
+                Chat with SmartCare support on WhatsApp.
+            </p>
+
+        </div>
+
+        <a
+            id="whatsappButton"
+            class="whatsapp-btn"
+            target="_blank"
+        >
+            WhatsApp
+            <span>9486869758</span>
+        </a>
+
+    </section>
+
+</main>
+
+
+<footer>
+
+    <div>
+        <strong>SmartCare</strong>
+        <p>
+            Smart Patient Queue & Medicine Reminder System
+        </p>
+    </div>
+
+    <div>
+        <p>
+            Cuddalore District Healthcare
+        </p>
+
+        <p>
+            © 2026 SmartCare
+        </p>
+    </div>
+
+</footer>
+
+
+<div
+    id="toast"
+    class="toast"
+></div>
+
+
+<script src="app.js"></script>
+
+</body>
+</html>
